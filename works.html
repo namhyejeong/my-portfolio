@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Works</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Works 페이지 전용 추가 스타일 */
+        .works-container {
+            padding: 120px 50px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--point-color);
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        /* 프로젝트 카드 레이아웃 */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(141, 164, 126, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--point-color);
+            box-shadow: 0 10px 30px rgba(141, 164, 126, 0.2);
+        }
+
+        .project-category {
+            font-size: 0.85rem;
+            color: var(--point-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            word-break: keep-all;
+        }
+
+        .project-result {
+            background: rgba(141, 164, 126, 0.1);
+            color: var(--point-color);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* 모달 열기 버튼 */
+        .open-modal {
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid rgba(224, 224, 224, 0.3);
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .open-modal:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* 1. 모달 전체 디자인 (배경) */
+        .modal {
+            display: none; /* 초기에는 숨김 */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); /* 반투명 검은색 배경 */
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 2. 모달 팝업창 디자인 */
+        .modal-content {
+            background-color: #1a1d21; /* 다크모드 배경 */
+            margin: auto;
+            padding: 40px;
+            border: 2px solid var(--point-color); /* 올리브색 테두리 */
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(141, 164, 126, 0.3);
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 닫기 버튼 (X) */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: var(--point-color);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-body h2 {
+            color: var(--point-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-body p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* 반응형 */
+        @media (max-width: 992px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">MIRA E.</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="works.html" class="nav-link active">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="works-container">
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <div>
+                    <span class="project-category">Marketing</span>
+                    <h3 class="project-title">AI 활용 개인화 타겟 광고 캠페인</h3>
+                </div>
+                <div>
+                    <div class="project-result">핵심 성과: 클릭률(CTR) 20% 상승</div>
+                    <button class="open-modal" data-title="AI 활용 개인화 타겟 광고 캠페인" data-desc="AI 모델을 활용하여 고객 세그먼트를 정교화하고 최적화된 맞춤형 광고 메시지를 발송했습니다. 이를 통해 불필요한 광고 노출을 줄이고 잠재 고객의 전환율을 극대화하는 성과를 거두었습니다.">자세히 보기</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-category">Automation</span>
+                    <h3 class="project-title">파이썬 기반 보고서 자동 생성 봇</h3>
+                </div>
+                <div>
+                    <div class="project-result">핵심 성과: 업무 시간 50% 단축</div>
+                    <button class="open-modal" data-title="파이썬 기반 보고서 자동 생성 봇" data-desc="매일 반복되는 데이터 수집, 가공 및 리포트 작성 과정을 파이썬 스크립트로 자동화했습니다. 기존에 수동으로 작업하던 프로세스를 봇이 대체하여 업무의 정확성을 높이고 실무자의 업무 효율을 대폭 향상시켰습니다.">자세히 보기</button>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <span class="project-category">Data Analysis</span>
+                    <h3 class="project-title">KOSPI 시황 데이터 시각화 대시보드</h3>
+                </div>
+                <div>
+                    <div class="project-result">핵심 성과: 데이터 가독성 개선</div>
+                    <button class="open-modal" data-title="KOSPI 시황 데이터 시각화 대시보드" data-desc="실시간 주식 시장 데이터를 API로 수집하여 변동성을 직관적으로 파악할 수 있는 인터랙티브 대시보드를 제작했습니다. 태블로(Tableau)와 파이썬을 활용하여 시각적 완성도를 높였으며 빠른 의사결정을 돕는 도구로 활용되었습니다.">자세히 보기</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <h2 id="modalTitle">프로젝트 제목</h2>
+                <p id="modalDesc">상세 내용이 여기에 표시됩니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("projectModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalDesc = document.getElementById("modalDesc");
+        const closeBtn = document.querySelector(".close-btn");
+        const btns = document.querySelectorAll(".open-modal");
+
+        // 3. 기능: 버튼 클릭 시 모달 열기
+        btns.forEach(btn => {
+            btn.onclick = function() {
+                modalTitle.innerText = this.getAttribute("data-title");
+                modalDesc.innerText = this.getAttribute("data-desc");
+                modal.style.display = "flex";
+            }
+        });
+
+        // 3. 기능: 닫기 버튼 클릭 시 닫기
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // 3. 기능: 모달 바깥 영역 클릭 시 닫기
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

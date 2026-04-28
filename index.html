@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미래 포트폴리오 | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-wrapper">
+        <div class="blob" id="blob1"></div>
+        <div class="blob" id="blob2"></div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">MIRA E.</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="works.html" class="nav-link">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="typing-text">
+                    <span id="typed-output"></span><span class="cursor">|</span>
+                </h1>
+                <p class="sub-text">AI 활용 마케터 & 스마트 오피스 운영 전문가</p>
+                <div class="cta-buttons">
+                    <a href="works.html" class="btn primary">View Projects</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="image-frame">
+                    <img src="kim-mirae.png" alt="김미래 프로필 사진">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const text = "데이터로 읽고, AI로 실행하는 하이브리드 인재, 김미래 입니다.";
+        const output = document.getElementById('typed-output');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                output.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); // 타이핑 속도 조절
+            }
+        }
+
+        // 배경 오브젝트 마우스 트래킹 효과
+        const blob1 = document.getElementById('blob1');
+        const blob2 = document.getElementById('blob2');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // 마우스 위치에 따라 미세하게 움직임 유도
+            blob1.style.transform = `translate(${x * 0.05}px, ${y * 0.05}px)`;
+            blob2.style.transform = `translate(${x * -0.03}px, ${y * -0.03}px)`;
+        });
+
+        // 페이지 로드 후 타이핑 시작
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
